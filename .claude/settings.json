@@ -1,0 +1,50 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(git commit)",
+      "Bash(git commit *)",
+      "Bash(git * commit *)",
+      "Bash(git push)",
+      "Bash(git push *)",
+      "Bash(git * push *)",
+      "Bash(git reset --hard*)",
+      "Bash(git clean *)",
+      "Bash(git checkout -- *)",
+      "Bash(git restore *)",
+      "Bash(git branch -D *)",
+      "Bash(git rebase *)",
+      "Bash(git filter-branch *)",
+      "Bash(git stash drop*)",
+      "Bash(git stash clear*)",
+      "Bash(rm)",
+      "Bash(rm *)",
+      "Bash(rmdir *)",
+      "Bash(unlink *)",
+      "Bash(shred *)",
+      "Bash(find * -delete*)",
+      "Bash(find * -exec rm *)",
+      "Bash(xargs rm *)",
+      "Bash(sudo *)",
+      "Bash(dd *)",
+      "Bash(mkfs*)",
+      "Bash(diskutil *)",
+      "Bash(chmod -R *)",
+      "Bash(chown -R *)",
+      "Bash(gh repo delete *)",
+      "Bash(curl * | sh*)",
+      "Bash(curl * | bash*)",
+      "Edit(.claude/settings.json)",
+      "Edit(.claude/settings.local.json)",
+      "Edit(~/.claude/settings.json)",
+      "Edit(~/.claude/settings.local.json)",
+      "Bash(*.claude/settings*)"
+    ]
+  },
+  "includeGitInstructions": false,
+  "sandbox": {
+    "enabled": true,
+    "network": {
+      "allowedDomains": ["api.archives-ouvertes.fr"]
+    }
+  }
+}

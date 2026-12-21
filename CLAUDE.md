@@ -72,7 +72,8 @@ Python (collecte, traitement), SQLite ou PostgreSQL, FastAPI (API éventuelle), 
 ## Règles de travail
 
 - Les choix de méthode sont décidés et justifiés par l'équipe, puis consignés dans `docs/`, un fichier par décision.
-- Chaque tâche : planifier, exécuter une tâche courte, vérifier (test ou requête de contrôle), committer, mettre à jour ce fichier.
+- Chaque tâche : planifier, exécuter une tâche courte, vérifier (test ou requête de contrôle), mettre à jour ce fichier.
+- Claude ne fait jamais de commit ni de push, et ne supprime aucun fichier (`rm`, `git clean`, `git reset --hard`…) : il propose la commande, l'équipe l'exécute. Règles bloquantes dans `.claude/settings.json`.
 - API HAL : requêtes paginées, pauses entre les appels, conserver le JSON brut avant traitement.
 - RGPD : les chercheurs sont stockés comme identifiants ; l'analyse se fait au niveau GDR, labo, institution et pays.
 - Reproductibilité : la collecte et la base doivent pouvoir être relancées par un tiers.
