@@ -8,6 +8,7 @@ Contexte de travail du projet. À lire avant toute tâche, à mettre à jour apr
 - **Encadrant :** Mohand-Saïd Hacid (LIRIS, CNRS UMR 5205).
 - **Objectif :** une preuve de concept (PoC) qui repère les collaborations internationales des communautés rattachées aux GDR d'informatique, à partir des publications HAL.
 - **Échéance :** rapport final et vidéo de vulgarisation le 21/02/2027 (date stricte).
+- **Dépôt Git (public) :** https://github.com/Helias74/cartographie_GDR (branche `main`, remote `origin`).
 
 ## Définitions
 
