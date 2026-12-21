@@ -1,0 +1,77 @@
+# Cartographie internationale des GDR CNRS en informatique
+
+Contexte de travail du projet. À lire avant toute tâche, à mettre à jour après chaque décision.
+
+## Projet
+
+- **Cadre :** UE M1if11 Ouverture à la recherche, M1 Informatique, Université Claude Bernard Lyon 1.
+- **Encadrant :** Mohand-Saïd Hacid (LIRIS, CNRS UMR 5205).
+- **Objectif :** une preuve de concept (PoC) qui repère les collaborations internationales des communautés rattachées aux GDR d'informatique, à partir des publications HAL.
+- **Échéance :** rapport final et vidéo de vulgarisation le 21/02/2027 (date stricte).
+
+## Définitions
+
+- **GDR (Groupement de Recherche) :** réseau d'animation scientifique du CNRS sur une thématique. Sans locaux ni chercheurs propres. Relation plusieurs à plusieurs avec les laboratoires : un GDR regroupe de nombreux labos, un labo peut appartenir à plusieurs GDR.
+- **Groupe de travail (GT, ou "action") :** sous-groupe thématique d'un GDR. Listé sur le site du GDR, mais ses participants ne sont pas documentés. Non utilisé pour le rattachement.
+- **Collaboration internationale :** publication avec au moins une structure en France et au moins une structure à l'étranger. Piste complémentaire : publication financée par un projet européen.
+
+## Constats de l'étude préliminaire de HAL (décembre 2026)
+
+- Les GDR d'informatique **ne sont pas des structures HAL** (aucun trouvé parmi MaDICS, IA, RSD, GPL, IM, ISIS, IG-RV, BIM, ROD, SOC2, MACS, Sécurité).
+- Les mentions explicites sont rares : 63 publications citent "MaDICS" dans le texte (dont 14 dans le champ financement), 18 pour "GDR RSD", 12 pour "GDR IA".
+- Les 75 publications citant MaDICS impliquent des labos d'informatique (IRIT, LIS, LIRIS, ERIC, LaSTIG, LS2N, LIRMM…) mais aussi d'autres disciplines (MaDICS est interdisciplinaire).
+- LIRIS (structure HAL 2003), 2020-2024 : **1 967 publications**, toutes avec un pays renseigné, **627 (32 %)** avec au moins une structure étrangère. Pays principaux : États-Unis (102), Royaume-Uni (99), Allemagne (69), Italie (50), Algérie (40), Chine (37).
+- Réserve : ces 32 % sont bruts. Le pays étranger peut venir d'une tutelle ou d'un labo français à l'étranger, et non d'un co-auteur. À nettoyer.
+- MyGDR (https://mygdr.hosted.lip6.fr/) était inaccessible le 20/12/2026.
+
+## Périmètre du pilote
+
+- **GDR :** MaDICS
+- **Labos (liste provisoire, à remplacer par la liste officielle) :** LIRIS, ERIC, IRIT, LIS, LIRMM, LS2N
+- **Période :** 2020 à 2024
+- **Règle de rattachement (PoC) :** une publication appartient au GDR si au moins un auteur est affilié à un labo membre. Limite connue : un labo membre de plusieurs GDR voit toutes ses publications attribuées à chacun.
+
+## Déroulé validé
+
+1. **Liste officielle des labos membres** du GDR (MyGDR ou site du GDR). Référence.
+2. **Labos observés dans HAL :** recherche du nom et de l'acronyme du GDR (texte, remerciements, financement), extraction des structures des publications trouvées, comptage par labo. Pas de recherche par thématique à cette étape.
+3. **Croisement des deux listes :**
+   - dans les deux : labos les plus sûrs ;
+   - membres officiels jamais cités : membres "silencieux", conservés ;
+   - cités mais non membres : à vérifier.
+4. **Collecte des publications** des labos retenus sur la période. Chaque publication apporte ses auteurs, structures, pays, domaines et projets de financement. Tout est stocké ; les publications internationales sont marquées.
+5. **Requêtes et indicateurs :** pays partenaires, évolution par année, institutions étrangères principales, thématiques les plus internationales.
+6. **Bilan du pilote**, puis extension à d'autres GDR.
+
+## Niveaux de confiance du rattachement (piste)
+
+- **Fort :** mention explicite du GDR.
+- **Moyen :** co-publication entre au moins deux labos membres.
+- **Faible :** un auteur affilié à un labo membre.
+
+On collecte large ; la requête choisit le niveau.
+
+## Questions ouvertes
+
+- Garder toutes les publications des labos, ou seulement celles du domaine informatique de HAL ? (Proposition : tout collecter, stocker le domaine, comparer.)
+- Champs HAL des projets ANR et européens : existence et taux de remplissage à vérifier.
+
+## Questions pour M. Hacid
+
+- Quel niveau de rattachement : labo, équipe ou chercheur ?
+- La liste des membres sur MyGDR est-elle complète et à jour ?
+- La période 2020-2024 convient-elle ?
+- Les choix techniques.
+- Ce qui est attendu dans le rapport sur l'usage d'outils d'IA.
+
+## Pistes techniques (non arrêtées)
+
+Python (collecte, traitement), SQLite ou PostgreSQL, FastAPI (API éventuelle), Jupyter et Plotly ou Gephi (visualisation), Git et Docker.
+
+## Règles de travail
+
+- Les choix de méthode sont décidés et justifiés par l'équipe, puis consignés dans `docs/`, un fichier par décision.
+- Chaque tâche : planifier, exécuter une tâche courte, vérifier (test ou requête de contrôle), committer, mettre à jour ce fichier.
+- API HAL : requêtes paginées, pauses entre les appels, conserver le JSON brut avant traitement.
+- RGPD : les chercheurs sont stockés comme identifiants ; l'analyse se fait au niveau GDR, labo, institution et pays.
+- Reproductibilité : la collecte et la base doivent pouvoir être relancées par un tiers.
