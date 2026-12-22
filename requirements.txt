@@ -1,0 +1,5 @@
+# Python >= 3.10. SQLite est fourni avec Python (module sqlite3).
+requests>=2.31      # appels à l'API HAL
+pandas>=2.1         # traitement et tableaux d'indicateurs
+plotly>=5.18        # visualisations
+jupyter>=1.0        # carnets d'analyse

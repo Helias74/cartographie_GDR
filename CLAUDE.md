@@ -29,6 +29,7 @@ Contexte de travail du projet. À lire avant toute tâche, à mettre à jour apr
 
 - **GDR :** MaDICS
 - **Labos (liste provisoire, à remplacer par la liste officielle) :** LIRIS, ERIC, IRIT, LIS, LIRMM, LS2N
+- **Identifiants HAL :** 9 identifiants pour 6 labos (IRIT, LIRMM et LS2N ont un ancien id OLD et un nouveau VALID sur la période), dans `data/seed/gdr_lab.csv`. Colonne `gdr_lab.lab_key` pour les regrouper. Voir `docs/002-identifiants-hal-des-labos.md`.
 - **Période :** 2020 à 2024
 - **Règle de rattachement (PoC) :** une publication appartient au GDR si au moins un auteur est affilié à un labo membre. Limite connue : un labo membre de plusieurs GDR voit toutes ses publications attribuées à chacun.
 

@@ -1,0 +1,10 @@
+gdr_acronym,lab_key,structure_id,hal_status,official_member,selected,note
+MaDICS,LIRIS,2003,VALID,0,1,"Liste provisoire. Id unique sur 2020-2024 (1631 = homonyme, autre labo)"
+MaDICS,ERIC,183072,VALID,0,1,"Liste provisoire. Id unique sur 2020-2024 (23766 = ancienne équipe OLD)"
+MaDICS,IRIT,34499,OLD,0,1,"Liste provisoire. Ancien id, encore principal sur 2020-2024"
+MaDICS,IRIT,1612872,VALID,0,1,"Liste provisoire. Nouvel id, surtout 2024"
+MaDICS,LIS,527033,VALID,0,1,"Liste provisoire. LIS Marseille-Toulon (nombreux homonymes LIS)"
+MaDICS,LIRMM,181,OLD,0,1,"Liste provisoire. Ancien id, publications 2020-2021"
+MaDICS,LIRMM,1100620,VALID,0,1,"Liste provisoire. Nouvel id, publications depuis 2022"
+MaDICS,LS2N,473973,OLD,0,1,"Liste provisoire. Ancien id, publications 2020-2021"
+MaDICS,LS2N,1088564,VALID,0,1,"Liste provisoire. Nouvel id, publications depuis 2022"
