@@ -24,6 +24,7 @@ Contexte de travail du projet. À lire avant toute tâche, à mettre à jour apr
 - LIRIS (structure HAL 2003), 2020-2024 : **1 967 publications**, toutes avec un pays renseigné, **627 (32 %)** avec au moins une structure étrangère. Pays principaux : États-Unis (102), Royaume-Uni (99), Allemagne (69), Italie (50), Algérie (40), Chine (37).
 - Réserve : ces 32 % sont bruts. Le pays étranger peut venir d'une tutelle ou d'un labo français à l'étranger, et non d'un co-auteur. À nettoyer.
 - MyGDR (https://mygdr.hosted.lip6.fr/) était inaccessible le 20/12/2026.
+- **Un labo peut avoir plusieurs identifiants HAL** (vérifié le 22/12/2026, `/ref/structure/`) : après un changement de tutelles, HAL crée une nouvelle structure (VALID) et passe l'ancienne en OLD. LIRMM (181 → 1100620) et LS2N (473973 → 1088564) ont changé vers 2022 ; IRIT (34499) reste l'id principal malgré un nouvel id (1612872). Les acronymes ont aussi des homonymes (une dizaine de « LIS »). Détail : `docs/002-identifiants-hal-des-labos.md`.
 
 ## Périmètre du pilote
 
@@ -57,6 +58,7 @@ On collecte large ; la requête choisit le niveau.
 
 - Garder toutes les publications des labos, ou seulement celles du domaine informatique de HAL ? (Proposition : tout collecter, stocker le domaine, comparer.)
 - Champs HAL des projets ANR et européens : existence et taux de remplissage à vérifier.
+- `chargement.py` : comment reconstruire `gdr.db` sans que Claude supprime de fichier ? Remplissage de la table `harvest`.
 
 ## Questions pour M. Hacid
 
@@ -66,9 +68,13 @@ On collecte large ; la requête choisit le niveau.
 - Les choix techniques.
 - Ce qui est attendu dans le rapport sur l'usage d'outils d'IA.
 
-## Pistes techniques (non arrêtées)
+## Stack et fichiers
 
-Python (collecte, traitement), SQLite ou PostgreSQL, FastAPI (API éventuelle), Jupyter et Plotly ou Gephi (visualisation), Git et Docker.
+- **Stack adoptée** (`docs/001-stack-base-de-donnees.md`) : Python 3.10+, SQLite, SQL écrit à la main dans `schema.sql`, JSON brut HAL dans `data/raw/`, `requests`, pandas, Plotly, Jupyter, export vers Gephi. Pas de Docker pour l'instant. FastAPI et PostgreSQL seulement si une API est mise en ligne.
+- **En place (22/12/2026) :** `schema.sql`, `data/seed/gdr.csv` et `data/seed/gdr_lab.csv`, `docs/schema-relationnel.md` (diagramme Mermaid).
+- **Diagramme :** après toute modification du bloc Mermaid de `docs/schema-relationnel.md`, relancer `bash scripts/generer_schema.sh` pour régénérer le PNG et le SVG (mermaid-cli via `npx`).
+- **Collecte :** `python scripts/collecte.py` écrit le JSON brut des publications, des mentions de MaDICS (toutes années) et des structures avec leurs parents dans un nouveau dossier `data/raw/<horodatage>/`, avec un `manifest.json`. Voir `docs/003-collecte-hal.md`.
+- **À écrire :** `chargement.py`, puis une première vérification : taux international par labo, à comparer aux 32 % bruts de LIRIS.
 
 ## Règles de travail
 
@@ -76,5 +82,5 @@ Python (collecte, traitement), SQLite ou PostgreSQL, FastAPI (API éventuelle), 
 - Chaque tâche : planifier, exécuter une tâche courte, vérifier (test ou requête de contrôle), mettre à jour ce fichier.
 - Claude ne fait jamais de commit ni de push, et ne supprime aucun fichier (`rm`, `git clean`, `git reset --hard`…) : il propose la commande, l'équipe l'exécute. Règles bloquantes dans `.claude/settings.json`.
 - API HAL : requêtes paginées, pauses entre les appels, conserver le JSON brut avant traitement.
-- RGPD : les chercheurs sont stockés comme identifiants ; l'analyse se fait au niveau GDR, labo, institution et pays.
+- RGPD : les chercheurs sont stockés comme identifiants ; l'analyse se fait au niveau GDR, labo, institution et pays. Le dépôt est public et le JSON brut contient des noms d'auteurs : `data/raw/` et `gdr.db` sont exclus par `.gitignore`.
 - Reproductibilité : la collecte et la base doivent pouvoir être relancées par un tiers.
